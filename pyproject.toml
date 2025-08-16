@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forensic-atheris"
+version = "0.1.0"
+description = "Atheris-hardened forensic extraction tool"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+dependencies = [
+  "pytsk3>=20240101",
+  "pandas>=2.2",
+  "python-magic>=0.4.27",
+  "openpyxl>=3.1",
+  "tqdm>=4.66",
+  "rich>=13.7",
+  "atheris; python_version < '3.12'"
+]
+
+[project.scripts]
+forensic-atheris = "forensic_atheris.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

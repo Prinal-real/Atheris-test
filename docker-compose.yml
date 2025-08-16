@@ -1,0 +1,10 @@
+version: "3.9"
+services:
+  extractor:
+    build: .
+    image: forensic-atheris:latest
+    container_name: forensic-atheris
+    volumes:
+      - ./evidence:/evidence:ro
+      - ./output:/output
+    command: ["run", "--input", "/evidence/case.E01", "--out", "/output"]
